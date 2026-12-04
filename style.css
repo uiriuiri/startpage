@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 5vh 5vw;
+  color: #ffffff;
+  font-family: "Droid Sans Mono", "DejaVu Sans Mono", monospace;
+  background-image: url("maxresolution.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.page {
+  width: min(1050px, 100%);
+  margin: 0 auto;
+}
+
+.header {
+  margin: 8px 0 28px;
+  text-align: center;
+}
+
+.header p {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  text-shadow: 0 2px 5px rgba(0,0,0,.65);
+}
+
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.link-group {
+  min-height: 220px;
+  padding: 16px 18px 20px;
+  border: 1px solid rgba(30, 30, 30, .22);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .13);
+}
+
+.link-group a {
+  display: block;
+  width: fit-content;
+  margin: 7px 0;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.25);
+  font-size: .95rem;
+  text-decoration: none;
+  transition: transform .12s ease, color .12s ease;
+}
+
+.link-group a:hover {
+  color: #fff;
+  transform: translateX(4px);
+  text-decoration: underline;
+}
+
+/* Colors sampled to harmonize with the vivid background image. */
+.blue  { background: #168BC5; }
+.brown { background: #643322; }
+.green { background: #0C794C; }
+.pink  { background: #BC2E2E; }
+
+.search {
+  max-width: 440px;
+  margin: 20px auto 0;
+}
+
+.search input {
+  width: 100%;
+  padding: 12px 15px;
+  color: #222222;
+  background: #ffffff;
+  border: 1px solid #d0d0d0;
+  border-radius: 0;
+  outline: none;
+  font: inherit;
+}
+
+.search input::placeholder {
+  color: #666666;
+  opacity: 1;
+}
+
+.search input:focus {
+  border-color: #3c7184;
+}
+
+@media (max-width: 850px) {
+  .link-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  body { padding: 28px 16px; }
+  .link-grid { grid-template-columns: 1fr; }
+  .link-group { min-height: auto; }
+}
